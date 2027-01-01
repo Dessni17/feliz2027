@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Año Nuevo, amor | Nuestro 2026 camino al 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navyDeep: '#060d1f',
+            navyMid: '#0b1a33',
+            gold: '#d4af37',
+            goldLight: '#f3d982',
+            emeraldDeep: '#0f6e56',
+            emeraldBright: '#10b981',
+            skyGlow: '#38bdf8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #060d1f;
+      --bg-mid: #0b1a33;
+      --gold: #d4af37;
+      --gold-light: #f3d982;
+      --emerald-deep: #0f6e56;
+      --emerald-bright: #10b981;
+      --blue-bright: #38bdf8;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 10%, #0f2547 0%, #081226 45%, #060d1f 100%);
+      color: #f8fafc;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fondo de estrellas titilantes */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #f8fafc;
+      animation: twinkle var(--duration, 3.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: var(--opacity, 0.7);
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.25);
+      }
+    }
+
+    /* Efecto dorado metálico para textos */
+    .gold-text {
+      background: linear-gradient(120deg, #f3d982 0%, #d4af37 35%, #fff2b2 55%, #b88a1e 85%, #f3d982 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite;
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Tarjetas de cristal elegante */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(11, 26, 51, 0.78), rgba(6, 13, 31, 0.88));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 217, 130, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f3d982 0%, #d4af37 50%, #b58c1b 100%);
+      color: #060d1f;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.32);
+      transition: all 0.28s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(243, 217, 130, 0.45);
+      filter: brightness(1.06);
+    }
+
+    .gold-btn:active {
+      transform: translateY(0px);
+    }
+
+    .outline-btn {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #f3d982;
+      background: rgba(11, 26, 51, 0.55);
+      transition: all 0.25s ease;
+    }
+
+    .outline-btn:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(243, 217, 130, 0.8);
+    }
+
+    /* Scrollbar sutil para selector de capítulos */
+    .no-scrollbar::-webkit-scrollbar {
+      height: 5px;
+    }
+    .no-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .no-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Animación suave de aparición */
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Canvas de fuegos artificiales */
+    #fireworksCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Animación de la carta */
+    .letter-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(14px);
+      transition: max-height 0.9s ease, opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .letter-reveal.open {
+      max-height: 900px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Borde especial de la carta */
+    .letter-frame {
+      background: linear-gradient(145deg, rgba(11, 26, 51, 0.95), rgba(6, 13, 31, 0.96));
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .letter-frame::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 1.6rem;
+      background: linear-gradient(135deg, #f3d982, #10b981, #38bdf8, #d4af37);
+      z-index: -1;
+      opacity: 0.78;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-gold selection:text-navyDeep">
+
+  <!-- Fondo de estrellas titilantes -->
+  <div id="starfield" aria-hidden="true"></div>
+
+  <!-- Notificación Toast (en lugar de alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="glass-card rounded-2xl px-5 py-3.5 border border-emeraldBright/40 flex items-center gap-3 shadow-2xl">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-emeraldBright animate-pulse"></span>
+      <span id="toastText" class="text-sm text-slate-100 font-medium">Archivos cargados</span>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         1. PORTADA (HERO SECTION)
+    ========================================================== -->
+    <section id="portada" class="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-16 text-center relative">
+      <!-- Resplandores sutiles decorativos -->
+      <div class="pointer-events-none absolute top-16 left-1/4 w-72 h-72 rounded-full bg-emeraldDeep/20 blur-[100px]"></div>
+      <div class="pointer-events-none absolute bottom-16 right-1/4 w-80 h-80 rounded-full bg-skyGlow/15 blur-[110px]"></div>
+
+      <div class="max-w-4xl w-full mx-auto space-y-7 fade-in-up">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/35 bg-navyMid/60 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-goldLight animate-ping"></span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-goldLight font-medium">Noche de Año Nuevo • 2026 → 2027</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight">
+          <span class="gold-text">¡Feliz Año Nuevo Amor!</span>
+        </h1>
+
+        <p class="font-serif italic text-lg sm:text-2xl text-slate-200/90 max-w-2xl mx-auto">
+          Nuestro 2026 juntos, camino al 2027
+        </p>
+
+        <!-- Contador en tiempo real desde el 03 de junio de 2023 -->
+        <div class="glass-card rounded-3xl p-5 sm:p-7 max-w-3xl mx-auto">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-emeraldBright font-semibold mb-4">
+            Creando recuerdos juntos desde el 03 de junio de 2023
+          </p>
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+            <div class="rounded-2xl bg-navyDeep/70 border border-gold/20 py-3 px-2">
+              <div id="cntYears" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">3</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-300 mt-0.5">Años</div>
+            </div>
+            <div class="rounded-2xl bg-navyDeep/70 border border-gold/20 py-3 px-2">
+              <div id="cntMonths" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">6</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-300 mt-0.5">Meses</div>
+            </div>
+            <div class="rounded-2xl bg-navyDeep/70 border border-gold/20 py-3 px-2">
+              <div id="cntDays" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">28</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-300 mt-0.5">Días</div>
+            </div>
+            <div class="rounded-2xl bg-navyDeep/70 border border-skyGlow/25 py-3 px-2">
+              <div id="cntHours" class="font-serif text-2xl sm:text-3xl font-bold text-skyGlow">00</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-300 mt-0.5">Horas</div>
+            </div>
+            <div class="rounded-2xl bg-navyDeep/70 border border-emeraldBright/25 py-3 px-2">
+              <div id="cntMinutes" class="font-serif text-2xl sm:text-3xl font-bold text-emeraldBright">00</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-300 mt-0.5">Min</div>
+            </div>
+            <div class="rounded-2xl bg-navyDeep/70 border border-gold/25 py-3 px-2">
+              <div id="cntSeconds" class="font-serif text-2xl sm:text-3xl font-bold text-white">00</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-300 mt-0.5">Seg</div>
+            </div>
+          </div>
+
+          <p id="cntTotalDays" class="text-xs sm:text-sm text-slate-300/85 mt-4 font-light">
+            Calculando días totales de amor...
+          </p>
+        </div>
+
+        <!-- Espacio especial para la imagen: "De mi 2023 camino al 2027" -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 max-w-xl mx-auto border border-gold/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+            <span class="font-serif italic text-goldLight text-sm sm:text-base">“De camino al 2027 con mi 2023”</span>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-emeraldDeep/40 hover:bg-emeraldDeep/70 border border-emeraldBright/40 text-emerald-100 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span>Cargar esta foto</span>
+              <input id="heroPhotoInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div id="heroPhotoFrame" class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-navyDeep/80 border border-dashed border-gold/35 flex items-center justify-center">
+            <img id="heroPhotoImg" src="" alt="De mi 2023 camino al 2027" class="hidden w-full h-full object-cover" />
+            <div id="heroPhotoPlaceholder" class="p-6 text-center space-y-2">
+              <div class="w-12 h-12 mx-auto rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-goldLight">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                </svg>
+              </div>
+              <p class="font-serif text-base text-goldLight">Espacio especial para tu imagen</p>
+              <p class="text-xs text-slate-400">Haz clic en <span class="text-emeraldBright font-medium">“Cargar esta foto”</span> para poner tu imagen “De mi 2023 camino al 2027”.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón principal -->
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <a href="#album" class="gold-btn px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base inline-flex items-center gap-2">
+            <span>Comenzar el recorrido</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <a href="#final-2027" class="outline-btn px-6 py-3.5 rounded-full font-medium text-sm sm:text-base inline-flex items-center gap-2">
+            <span>Ir al 2027</span>
+            <span>✨</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. RECORRIDO POR CAPÍTULOS DEL 2026 (ÁLBUM INTERACTIVO)
+    ========================================================== -->
+    <section id="album" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <!-- Encabezado de la sección -->
+      <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+        <p class="text-xs uppercase tracking-[0.26em] text-skyGlow font-semibold">Álbum interactivo 2026</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold gold-text">Nuestros 12 capítulos</h2>
+        <p class="text-sm sm:text-base text-slate-300 font-light">
+          Cada momento que hizo inolvidable este año. Puedes cargar tus propias fotos y videos en cada capítulo para revivirlos aquí mismo.
+        </p>
+
+        <!-- Toggle discreto del Modo Edición -->
+        <div class="pt-3 flex items-center justify-center">
+          <button id="toggleEditBtn" type="button" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emeraldBright/40 bg-emeraldDeep/25 hover:bg-emeraldDeep/45 text-emerald-100 text-xs sm:text-sm font-medium transition">
+            <span id="editDot" class="w-2.5 h-2.5 rounded-full bg-emeraldBright"></span>
+            <span id="editBtnText">Modo edición activo: Cargar mis fotos y videos</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra selector de capítulos (scroll horizontal en móvil) -->
+      <div class="mb-7">
+        <div id="chapterTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-3 px-1">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+
+      <!-- Tarjeta del Capítulo Activo -->
+      <div id="chapterCard" class="glass-card rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+        <!-- Borde superior luminoso -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold via-emeraldBright to-skyGlow opacity-80"></div>
+
+        <!-- Cabecera del capítulo -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="chapterBadge" class="text-[11px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-gold/15 border border-gold/35 text-goldLight font-semibold">
+                Capítulo 1 de 12
+              </span>
+              <span id="chapterDate" class="text-xs px-3 py-1 rounded-full bg-skyGlow/10 border border-skyGlow/30 text-skyGlow font-medium">
+                Febrero 2026
+              </span>
+            </div>
+            <h3 id="chapterTitle" class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+              Matrimonio en febrero
+            </h3>
+            <p id="chapterDesc" class="text-sm sm:text-base text-slate-300/90 max-w-2xl font-light">
+              Descripción del momento.
+            </p>
+          </div>
+
+          <!-- Botón de carga para este capítulo (visible en modo edición) -->
+          <div id="editControls" class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emeraldDeep/60 hover:bg-emeraldDeep/90 border border-emeraldBright/50 text-white text-xs sm:text-sm font-medium transition shadow-lg">
+              <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+              </svg>
+              <span>Subir fotos / videos</span>
+              <input id="chapterFileInput" type="file" accept="image/*,video/*" multiple class="hidden" />
+            </label>
+            <button id="clearChapterBtn" type="button" class="hidden px-3.5 py-2.5 rounded-full border border-rose-400/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 text-xs font-medium transition">
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Visor principal (Carrusel de fotos / videos dentro del capítulo) -->
+        <div class="relative rounded-2xl overflow-hidden bg-navyDeep/85 border border-gold/25 aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center">
+          <div id="mediaViewer" class="w-full h-full flex items-center justify-center relative">
+            <!-- Imagen o Video o Placeholder generado por JS -->
+          </div>
+
+          <!-- Flechas internas del visor (cuando hay más de 1 archivo) -->
+          <button id="prevMediaBtn" type="button" aria-label="Archivo anterior" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navyDeep/75 hover:bg-gold hover:text-navyDeep border border-gold/40 text-goldLight flex items-center justify-center transition backdrop-blur-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button id="nextMediaBtn" type="button" aria-label="Siguiente archivo" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navyDeep/75 hover:bg-gold hover:text-navyDeep border border-gold/40 text-goldLight flex items-center justify-center transition backdrop-blur-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <!-- Contador de archivo -->
+          <div id="mediaCounter" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-navyDeep/80 border border-gold/30 text-[11px] text-goldLight font-medium backdrop-blur-sm">
+            1 / 1
+          </div>
+        </div>
+
+        <!-- Miniaturas del capítulo -->
+        <div id="mediaThumbnails" class="mt-4 flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Generado por JS -->
+        </div>
+
+        <!-- Botones de navegación entre capítulos -->
+        <div class="mt-8 pt-6 border-t border-gold/20 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevChapterBtn" type="button" class="outline-btn px-5 py-2.5 rounded-full text-sm font-medium inline-flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Anterior</span>
+          </button>
+
+          <div class="text-xs text-slate-400 hidden sm:block">
+            <span id="chapterProgressText">1 de 12</span> • Recuerdo especial del 2026
+          </div>
+
+          <button id="nextChapterBtn" type="button" class="gold-btn px-6 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+            <span id="nextChapterBtnText">Siguiente</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Nota práctica para la usuaria -->
+      <p class="text-center text-xs text-slate-400/90 mt-5 max-w-2xl mx-auto">
+        Consejo: Mientras navegas, las fotos y videos que subas se mostrarán al instante en su capítulo (no se suben a ningún servidor externo, quedan en tu navegador para máxima privacidad).
+      </p>
+    </section>
+
+    <!-- =========================================================
+         3. GRAN FINAL CON FUEGOS ARTIFICIALES (CANVAS 2D REAL)
+    ========================================================== -->
+    <section id="final-2027" class="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-center px-4 py-20 border-t border-gold/25">
+      <!-- Canvas de fuegos artificiales ocupando toda la sección -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#040814] via-[#071226] to-[#050a17]">
+        <canvas id="fireworksCanvas"></canvas>
+      </div>
+
+      <!-- Contenido superpuesto -->
+      <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6 pointer-events-none">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navyDeep/70 border border-gold/40 backdrop-blur-sm">
+          <span class="text-goldLight text-xs uppercase tracking-[0.25em] font-semibold">Bienvenida al nuevo capítulo</span>
+        </div>
+
+        <h2 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight drop-shadow-[0_6px_30px_rgba(0,0,0,0.85)]">
+          <span class="gold-text">¡Feliz Año Nuevo!</span>
+          <br />
+          <span class="text-white text-3xl sm:text-5xl lg:text-6xl italic font-normal">¡Vamos por un 2027 juntos!</span>
+        </h2>
+
+        <p class="text-sm sm:text-base text-slate-200/90 max-w-xl mx-auto drop-shadow">
+          Haz clic en cualquier parte del cielo para lanzar un fuego artificial más, o presiona el botón para una nueva salva dorada, esmeralda y azul.
+        </p>
+
+        <!-- Botones interactivos -->
+        <div class="pt-3 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+          <button id="repeatFireworksBtn" type="button" class="gold-btn px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold inline-flex items-center gap-2">
+            <span>🎆</span>
+            <span>Repetir fuegos artificiales</span>
+          </button>
+
+          <button id="revealLetterBtn" type="button" class="px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold inline-flex items-center gap-2 bg-emeraldDeep/75 hover:bg-emeraldDeep text-white border border-emeraldBright/50 shadow-xl transition backdrop-blur-sm">
+            <span>💌</span>
+            <span>Leer tu carta</span>
+          </button>
+        </div>
+
+        <!-- =========================================================
+             4. DEDICATORIA FINAL (TIPO CARTA)
+        ========================================================== -->
+        <div id="letterContainer" class="letter-reveal pointer-events-auto pt-4 max-w-2xl mx-auto text-left">
+          <div class="letter-frame rounded-3xl p-7 sm:p-10">
+            <div class="flex items-center justify-between gap-2 mb-5 pb-3 border-b border-gold/25">
+              <span class="font-serif italic text-goldLight text-base sm:text-lg">Para mi amor, en este Año Nuevo</span>
+              <span class="text-xs uppercase tracking-widest text-emeraldBright font-semibold">31 Dic 2026</span>
+            </div>
+
+            <p class="font-serif text-lg sm:text-xl leading-relaxed text-slate-100 whitespace-pre-line">
+"Feliz año nuevo amoooooor! Te amo, eres una gran persona a la cual quiero y aprecio mucho, espero que puedas lograr todos las metas que te propongas, disfrutar las nuevas experiencias y que sigamos creando bellos momentos juntos, logrando grande cosas muak te amo"
+            </p>
+
+            <div class="mt-7 pt-4 border-t border-gold/20 flex items-center justify-between text-xs sm:text-sm text-goldLight/90">
+              <span>Con todo mi amor, siempre.</span>
+              <span class="text-emeraldBright">2023 → 2027 ✨</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pie de página discreto -->
+    <footer class="py-8 text-center text-xs text-slate-400 border-t border-white/5 bg-navyDeep/90">
+      <p>Hecho con amor para celebrar nuestro 2026 y recibir el 2027 juntos 💛</p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. ESTRELLAS TITILANTES DE FONDO
+    // =========================================================
+    function createStarfield() {
+      const container = document.getElementById('starfield');
+      const count = window.innerWidth < 640 ? 65 : 130;
+      const colors = ['#ffffff', '#f3d982', '#38bdf8', '#a7f3d0'];
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        const size = Math.random() * 2.4 + 0.8;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.background = colors[Math.floor(Math.random() * colors.length)];
+        star.style.setProperty('--duration', `${Math.random() * 4 + 2.2}s`);
+        star.style.setProperty('--delay', `${Math.random() * 4}s`);
+        star.style.setProperty('--opacity', `${Math.random() * 0.6 + 0.3}`);
+        container.appendChild(star);
+      }
+    }
+
+    // =========================================================
+    // 2. TOAST DE NOTIFICACIÓN (SIN ALERT)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // =========================================================
+    // 3. CONTADOR EN TIEMPO REAL DESDE EL 03 DE JUNIO DE 2023
+    // =========================================================
+    function updateLoveCounter() {
+      const startDate = new Date(2023, 5, 3, 0, 0, 0); // Mes 5 = Junio
+      const now = new Date();
+
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const diffMs = Math.max(0, now - startDate);
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+      const seconds = Math.floor((diffMs / 1000) % 60);
+
+      document.getElementById('cntYears').textContent = years;
+      document.getElementById('cntMonths').textContent = months;
+      document.getElementById('cntDays').textContent = days;
+      document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cntMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cntSeconds').textContent = String(seconds).padStart(2, '0');
+      document.getElementById('cntTotalDays').textContent =
+        `¡Son ${totalDays.toLocaleString('es-CL')} días sumando risas, viajes y sueños juntos!`;
+    }
+
+    // =========================================================
+    // 4. FOTO ESPECIAL DE PORTADA ("De mi 2023 camino al 2027")
+    // =========================================================
+    const heroPhotoInput = document.getElementById('heroPhotoInput');
+    heroPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = document.getElementById('heroPhotoImg');
+      const placeholder = document.getElementById('heroPhotoPlaceholder');
+      img.src = url;
+      img.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+      showToast('Foto “De mi 2023 camino al 2027” cargada ✨');
+    });
+
+    // =========================================================
+    // 5. DATOS DE LOS 12 CAPÍTULOS DEL 2026
+    // =========================================================
+    const chapters = [
+      {
+        id: 1,
+        shortTitle: 'Matrimonio',
+        title: 'Matrimonio en febrero',
+        date: 'Primeros días de febrero 2026',
+        description: 'Un comienzo de año elegante, bailando y celebrando el amor. Espacio pensado para 3 fotos y 2 videos de ese día tan especial.',
+        hint: 'Ideal para: 3 fotos y 2 videos',
+        icon: '💍',
+        media: [],
+      },
+      {
+        id: 2,
+        shortTitle: 'Viaje al norte',
+        title: 'Viaje al norte con su familia',
+        date: '10 al 14 de febrero 2026',
+        description: 'Días inolvidables en familia, pasando el 14 de febrero allá y disfrutando cada kilómetro de vuelta a Conce.',
+        hint: 'Sube las fotos del viaje y el regreso a Conce',
+        icon: '✈️',
+        media: [],
+      },
+      {
+        id: 3,
+        shortTitle: 'Pascua',
+        title: 'Pascua y la caja de chocolates',
+        date: 'Abril 2026',
+        description: 'Ese momento tierno y divertido cuando encontró su caja de chocolates de Pascua. Espacio destacado para el video.',
+        hint: 'Ideal para: 1 video especial',
+        icon: '🍫',
+        media: [],
+      },
+      {
+        id: 4,
+        shortTitle: 'Spa papá',
+        title: 'Spa por el cumpleaños de mi papá',
+        date: '14 de mayo 2026',
+        description: 'Un merecido día de descanso en familia para regalonear y recargar energías juntos.',
+        hint: 'Sube las fotos de este día de descanso',
+        icon: '🌿',
+        media: [],
+      },
+      {
+        id: 5,
+        shortTitle: 'Aniversario',
+        title: 'Nuestro aniversario en cabaña con tinaja',
+        date: 'Junio 2026',
+        description: 'Celebrando otro año juntos en medio de la calma, la tinaja calientita y todo nuestro cariño.',
+        hint: 'Sube las fotos de la cabaña con tinaja',
+        icon: '🥂',
+        media: [],
+      },
+      {
+        id: 6,
+        shortTitle: 'Tu cumple',
+        title: 'Tu cumpleaños',
+        date: 'Celebración 2026',
+        description: 'Festejándote como te mereces: entre nosotros, con tu familia y con los amigos.',
+        hint: 'Sube las fotos de las 3 celebraciones',
+        icon: '🎂',
+        media: [],
+      },
+      {
+        id: 7,
+        shortTitle: 'Halloween',
+        title: 'Halloween',
+        date: '31 de octubre 2026',
+        description: 'Una noche distinta, entretenida y con los mejores recuerdos de disfraces y risas.',
+        hint: 'Sube las fotos de Halloween',
+        icon: '🎃',
+        media: [],
+      },
+      {
+        id: 8,
+        shortTitle: 'Memoria & 100 JL',
+        title: 'Defensa de mi memoria y 100 Jóvenes Líderes',
+        date: 'Logro 2026',
+        description: 'Uno de los orgullos más grandes de este año: celebrar mi defensa de memoria y el reconocimiento en 100 Jóvenes Líderes a tu lado.',
+        hint: 'Sube las fotos de estos grandes hitos',
+        icon: '🎓',
+        media: [],
+      },
+      {
+        id: 9,
+        shortTitle: 'Mi cumple',
+        title: 'Mi cumpleaños',
+        date: 'Celebración 2026',
+        description: 'Gracias por hacer mi día tan bonito, por tu compañía y por cada detalle.',
+        hint: 'Sube las fotos de mi cumpleaños',
+        icon: '🎉',
+        media: [],
+      },
+      {
+        id: 10,
+        shortTitle: 'Navidad',
+        title: 'Navidad',
+        date: 'Diciembre 2026',
+        description: 'Luces, cariño y la magia de cerrar el año rodeados de amor.',
+        hint: 'Sube las fotos de Navidad',
+        icon: '🎄',
+        media: [],
+      },
+      {
+        id: 11,
+        shortTitle: 'Salidas a comer',
+        title: 'Nuestras salidas a comer',
+        date: 'Todo el 2026',
+        description: 'Esas citas ricas que siempre terminan siendo nuestro panorama favorito para ponernos al día y reír.',
+        hint: 'Sube tus fotos favoritas de citas y comidas',
+        icon: '🍽️',
+        media: [],
+      },
+      {
+        id: 12,
+        shortTitle: 'Campanil UdeC',
+        title: 'La última foto del año en el Campanil de la UdeC',
+        date: '31 de diciembre de 2026 • Modo Navidad',
+        description: 'Nuestro gran cierre del 2026 en el Campanil de la UdeC, vestidos de Navidad y listos para recibir el 2027 de la mano.',
+        hint: 'Gran cierre: sube la última foto del año en el Campanil',
+        icon: '🌟',
+        media: [],
+        featured: true,
+      },
+    ];
+
+    let activeChapterIndex = 0;
+    let activeMediaIndex = 0;
+    let editMode = true;
+
+    const chapterTabsEl = document.getElementById('chapterTabs');
+    const chapterBadgeEl = document.getElementById('chapterBadge');
+    const chapterDateEl = document.getElementById('chapterDate');
+    const chapterTitleEl = document.getElementById('chapterTitle');
+    const chapterDescEl = document.getElementById('chapterDesc');
+    const mediaViewerEl = document.getElementById('mediaViewer');
+    const mediaThumbnailsEl = document.getElementById('mediaThumbnails');
+    const prevMediaBtn = document.getElementById('prevMediaBtn');
+    const nextMediaBtn = document.getElementById('nextMediaBtn');
+    const mediaCounterEl = document.getElementById('mediaCounter');
+    const prevChapterBtn = document.getElementById('prevChapterBtn');
+    const nextChapterBtn = document.getElementById('nextChapterBtn');
+    const nextChapterBtnText = document.getElementById('nextChapterBtnText');
+    const chapterProgressText = document.getElementById('chapterProgressText');
+    const chapterFileInput = document.getElementById('chapterFileInput');
+    const clearChapterBtn = document.getElementById('clearChapterBtn');
+    const editControlsEl = document.getElementById('editControls');
+    const toggleEditBtn = document.getElementById('toggleEditBtn');
+    const editBtnText = document.getElementById('editBtnText');
+    const editDot = document.getElementById('editDot');
+
+    function renderChapterTabs() {
+      chapterTabsEl.innerHTML = '';
+      chapters.forEach((ch, idx) => {
+        const isActive = idx === activeChapterIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `shrink-0 px-3.5 py-2 rounded-full text-xs font-medium transition flex items-center gap-1.5 border ${
+          isActive
+            ? 'bg-gold text-navyDeep border-goldLight shadow-lg'
+            : 'bg-navyMid/70 text-slate-300 border-gold/20 hover:border-gold/55 hover:text-goldLight'
+        }`;
+        btn.innerHTML = `<span>${ch.icon}</span><span>${idx + 1}. ${ch.shortTitle}</span>${
+          ch.media.length > 0 ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-navyDeep/20 text-navyDeep' : 'bg-emeraldBright/20 text-emeraldBright'}">${ch.media.length}</span>` : ''
+        }`;
+        btn.addEventListener('click', () => {
+          activeChapterIndex = idx;
+          activeMediaIndex = 0;
+          renderChapter();
+        });
+        chapterTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderChapter() {
+      const ch = chapters[activeChapterIndex];
+
+      chapterBadgeEl.textContent = ch.featured
+        ? 'Gran cierre 2026 • Capítulo 12 de 12'
+        : `Capítulo ${activeChapterIndex + 1} de ${chapters.length}`;
+      chapterDateEl.textContent = ch.date;
+      chapterTitleEl.textContent = ch.title;
+      chapterDescEl.textContent = ch.description;
+      chapterProgressText.textContent = `${activeChapterIndex + 1} de ${chapters.length}`;
+
+      prevChapterBtn.disabled = activeChapterIndex === 0;
+      nextChapterBtnText.textContent = activeChapterIndex === chapters.length - 1 ? 'Ir al 2027 ✨' : 'Siguiente';
+
+      editControlsEl.style.display = editMode ? 'flex' : 'none';
+      clearChapterBtn.classList.toggle('hidden', ch.media.length === 0);
+
+      // Renderizar visor principal
+      if (ch.media.length === 0) {
+        mediaViewerEl.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.08),rgba(6,13,31,0.9))]">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold/10 border border-gold/35 flex items-center justify-center text-3xl sm:text-4xl mb-4 shadow-inner">
+              ${ch.icon}
+            </div>
+            <h4 class="font-serif text-xl sm:text-2xl text-goldLight mb-1.5">${ch.title}</h4>
+            <p class="text-xs sm:text-sm text-skyGlow/90 font-medium mb-2">${ch.hint}</p>
+            <p class="text-xs text-slate-400 max-w-md">
+              ${editMode ? 'Usa el botón verde “Subir fotos / videos” de arriba para cargar tus recuerdos en este capítulo.' : 'Activa el modo edición arriba para agregar fotos o videos a este recuerdo.'}
+            </p>
+          </div>
+        `;
+        prevMediaBtn.classList.add('hidden');
+        nextMediaBtn.classList.add('hidden');
+        mediaCounterEl.classList.add('hidden');
+        mediaThumbnailsEl.innerHTML = '';
+      } else {
+        const current = ch.media[activeMediaIndex] || ch.media[0];
+        if (current.type.startsWith('video/')) {
+          mediaViewerEl.innerHTML = `
+            <video src="${current.url}" controls playsinline class="w-full h-full object-contain bg-black"></video>
+          `;
+        } else {
+          mediaViewerEl.innerHTML = `
+            <img src="${current.url}" alt="${ch.title}" class="w-full h-full object-contain bg-navyDeep/95" />
+          `;
+        }
+
+        const hasMultiple = ch.media.length > 1;
+        prevMediaBtn.classList.toggle('hidden', !hasMultiple);
+        nextMediaBtn.classList.toggle('hidden', !hasMultiple);
+        mediaCounterEl.classList.remove('hidden');
+        mediaCounterEl.textContent = `${activeMediaIndex + 1} / ${ch.media.length}`;
+
+        // Miniaturas
+        mediaThumbnailsEl.innerHTML = '';
+        ch.media.forEach((item, mIdx) => {
+          const thumb = document.createElement('button');
+          thumb.type = 'button';
+          thumb.className = `relative shrink-0 w-16 h-16 sm:w-20 sm:h-16 rounded-xl overflow-hidden border-2 transition ${
+            mIdx === activeMediaIndex ? 'border-goldLight scale-[1.03]' : 'border-white/15 opacity-70 hover:opacity-100'
+          }`;
+          if (item.type.startsWith('video/')) {
+            thumb.innerHTML = `
+              <div class="w-full h-full bg-navyMid flex items-center justify-center text-goldLight">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="absolute bottom-1 right-1 text-[9px] bg-black/70 px-1 rounded text-white">VID</span>
+            `;
+          } else {
+            thumb.innerHTML = `<img src="${item.url}" alt="miniatura" class="w-full h-full object-cover" />`;
+          }
+          thumb.addEventListener('click', () => {
+            activeMediaIndex = mIdx;
+            renderChapter();
+          });
+          mediaThumbnailsEl.appendChild(thumb);
+        });
+      }
+
+      renderChapterTabs();
+    }
+
+    // Subida de archivos al capítulo actual
+    chapterFileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      const ch = chapters[activeChapterIndex];
+      files.forEach((file) => {
+        ch.media.push({
+          url: URL.createObjectURL(file),
+          type: file.type,
+          name: file.name,
+        });
+      });
+      activeMediaIndex = ch.media.length - files.length;
+      chapterFileInput.value = '';
+      renderChapter();
+      showToast(`${files.length} archivo(s) agregado(s) a “${ch.shortTitle}”`);
+    });
+
+    clearChapterBtn.addEventListener('click', () => {
+      const ch = chapters[activeChapterIndex];
+      ch.media.forEach((item) => URL.revokeObjectURL(item.url));
+      ch.media = [];
+      activeMediaIndex = 0;
+      renderChapter();
+      showToast(`Se limpiaron los archivos de “${ch.shortTitle}”`);
+    });
+
+    toggleEditBtn.addEventListener('click', () => {
+      editMode = !editMode;
+      editBtnText.textContent = editMode
+        ? 'Modo edición activo: Cargar mis fotos y videos'
+        : 'Modo vista: Mostrar botón para cargar fotos';
+      editDot.className = editMode
+        ? 'w-2.5 h-2.5 rounded-full bg-emeraldBright'
+        : 'w-2.5 h-2.5 rounded-full bg-gold/60';
+      renderChapter();
+    });
+
+    prevMediaBtn.addEventListener('click', () => {
+      const ch = chapters[activeChapterIndex];
+      if (ch.media.length <= 1) return;
+      activeMediaIndex = (activeMediaIndex - 1 + ch.media.length) % ch.media.length;
+      renderChapter();
+    });
+
+    nextMediaBtn.addEventListener('click', () => {
+      const ch = chapters[activeChapterIndex];
+      if (ch.media.length <= 1) return;
+      activeMediaIndex = (activeMediaIndex + 1) % ch.media.length;
+      renderChapter();
+    });
+
+    prevChapterBtn.addEventListener('click', () => {
+      if (activeChapterIndex > 0) {
+        activeChapterIndex--;
+        activeMediaIndex = 0;
+        renderChapter();
+      }
+    });
+
+    nextChapterBtn.addEventListener('click', () => {
+      if (activeChapterIndex < chapters.length - 1) {
+        activeChapterIndex++;
+        activeMediaIndex = 0;
+        renderChapter();
+      } else {
+        document.getElementById('final-2027').scrollIntoView({ behavior: 'smooth' });
+        launchSalvo();
+      }
+    });
+
+    // =========================================================
+    // 6. CARTA FINAL
+    // =========================================================
+    const revealLetterBtn = document.getElementById('revealLetterBtn');
+    const letterContainer = document.getElementById('letterContainer');
+    revealLetterBtn.addEventListener('click', () => {
+      const isOpen = letterContainer.classList.toggle('open');
+      revealLetterBtn.innerHTML = isOpen
+        ? '<span>💌</span><span>Ocultar carta</span>'
+        : '<span>💌</span><span>Leer tu carta</span>';
+    });
+
+    // =========================================================
+    // 7. FUEGOS ARTIFICIALES EN CANVAS 2D REAL
+    // =========================================================
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 0;
+    let chCanvas = 0;
+    const rockets = [];
+    const particles = [];
+
+    const fireworkPalette = [
+      '#f3d982', // dorado claro
+      '#d4af37', // dorado
+      '#10b981', // verde esmeralda brillante
+      '#0f6e56', // verde esmeralda
+      '#38bdf8', // azul eléctrico
+      '#f8fafc', // blanco perla
+    ];
+
+    function resizeFireworksCanvas() {
+      const parent = canvas.parentElement;
+      cw = canvas.width = parent.clientWidth;
+      chCanvas = canvas.height = parent.clientHeight;
+    }
+
+    function createExplosion(x, y) {
+      const count = 58 + Math.floor(Math.random() * 28);
+      const colorMain = fireworkPalette[Math.floor(Math.random() * fireworkPalette.length)];
+      const colorAlt = fireworkPalette[Math.floor(Math.random() * fireworkPalette.length)];
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+        const speed = Math.random() * 4.2 + 1.4;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.008,
+          color: Math.random() < 0.7 ? colorMain : colorAlt,
+          size: Math.random() * 2.4 + 1.1,
+        });
+      }
+    }
+
+    function launchRocket(targetX, targetY) {
+      const startX = targetX ?? cw * (0.15 + Math.random() * 0.7);
+      const endY = targetY ?? chCanvas * (0.16 + Math.random() * 0.36);
+      rockets.push({
+        x: startX,
+        y: chCanvas,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: -(Math.random() * 3.5 + 8.5),
+        targetY: endY,
+        color: fireworkPalette[Math.floor(Math.random() * fireworkPalette.length)],
+      });
+    }
+
+    function launchSalvo() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => launchRocket(), i * 240);
+      }
+    }
+
+    function animateFireworks() {
+      ctx.fillStyle = 'rgba(4, 8, 20, 0.22)';
+      ctx.fillRect(0, 0, cw, chCanvas);
+
+      // Cohetes subiendo
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.08;
+
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+
+        if (r.y <= r.targetY || r.vy >= 0) {
+          createExplosion(r.x, r.y);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Partículas de explosión
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.045;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Lanzamiento automático sutil
+      if (Math.random() < 0.028) {
+        launchRocket();
+      }
+
+      requestAnimationFrame(animateFireworks);
+    }
+
+    // Permitir lanzar fuegos haciendo clic en cualquier parte del cielo
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      createExplosion(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    document.getElementById('repeatFireworksBtn').addEventListener('click', () => {
+      launchSalvo();
+    });
+
+    // =========================================================
+    // INICIALIZACIÓN
+    // =========================================================
+    window.addEventListener('resize', resizeFireworksCanvas);
+    window.addEventListener('load', () => {
+      createStarfield();
+      updateLoveCounter();
+      setInterval(updateLoveCounter, 1000);
+      renderChapter();
+      resizeFireworksCanvas();
+      launchSalvo();
+      animateFireworks();
+    });
+  </script>
+</body>
+</html>```
